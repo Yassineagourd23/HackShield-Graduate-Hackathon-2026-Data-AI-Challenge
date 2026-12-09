@@ -166,14 +166,19 @@ export default function HomePage() {
       {/* Slim Top Executive Bar */}
       <header className="bg-axa-dark text-white border-b border-slate-800 sticky top-0 z-30">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-axa-navy flex items-center justify-center relative border border-indigo-400/30 shrink-0">
+          <button
+            type="button"
+            onClick={() => setSection("scenarios")}
+            title="Retour à l'accueil (Scénarios & Démo)"
+            className="flex items-center gap-3 min-w-0 text-left group hover:opacity-90 transition-opacity cursor-pointer"
+          >
+            <div className="w-9 h-9 rounded-xl bg-axa-navy group-hover:bg-indigo-700 transition-colors flex items-center justify-center relative border border-indigo-400/30 shrink-0">
               <Shield className="w-5 h-5 text-white" />
               <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-axa-red border-2 border-axa-dark" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-extrabold tracking-tight truncate">
+                <h1 className="text-base font-extrabold tracking-tight truncate group-hover:text-indigo-200 transition-colors">
                   VeriClaim Shield
                 </h1>
                 <span className="hidden sm:inline-block text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
@@ -184,7 +189,7 @@ export default function HomePage() {
                 AXA HackShield 2026 · Yassine Agourd &amp; Omar Chekroun
               </p>
             </div>
-          </div>
+          </button>
 
           <div className="flex items-center gap-2 text-[11px]">
             {health ? (
@@ -461,6 +466,45 @@ export default function HomePage() {
           </div>
         </aside>
       </div>
+
+      {/* Executive Footer */}
+      <footer className="bg-white border-t border-slate-200 mt-auto">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-bold text-slate-800">VeriClaim Shield</span>
+            <span>·</span>
+            <span>AXA HackShield Graduate Hackathon 2026 (2nd Edition)</span>
+            <span>·</span>
+            <span className="font-medium text-axa-navy">
+              Squad IGOV — Yassine Agourd &amp; Omar Chekroun
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 text-[11px]">
+            <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-medium border border-emerald-200">
+              Blind Arbiter Verified
+            </span>
+            <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-mono">
+              Zero PII · VehiDE Apache 2.0
+            </span>
+            <a
+              href="http://127.0.0.1:8000/docs"
+              target="_blank"
+              rel="noreferrer"
+              className="text-axa-navy hover:underline font-semibold"
+            >
+              API Swagger Docs ↗
+            </a>
+            <a
+              href="https://github.com/Yassineagourd23/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/BRANCH_SQUAD_IGOV"
+              target="_blank"
+              rel="noreferrer"
+              className="text-slate-700 hover:text-axa-navy font-semibold"
+            >
+              GitHub Fork ↗
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

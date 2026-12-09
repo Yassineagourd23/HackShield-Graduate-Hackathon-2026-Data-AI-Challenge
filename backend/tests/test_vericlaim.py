@@ -241,3 +241,12 @@ async def test_audio_modality_contradiction_and_copilot(orchestrator: VeriClaimO
     ans = answer_case_question(res, "Pourquoi ce dossier est envoye en revue fraude ?")
     assert ans.citation_valid is True
     assert len(ans.citations) >= 1
+
+    # Verify distinct intelligent Copilot responses for greeting, clause C04, and date query
+    ans_hello = answer_case_question(res, "bonjour")
+    ans_c04 = answer_case_question(res, "C04")
+    ans_date = answer_case_question(res, "quelle est la date du sinistre ?")
+    assert ans_hello.answer != ans_c04.answer
+    assert ans_c04.answer != ans_date.answer
+    assert "C-04" in ans_c04.citations
+    assert "2026-11-17" in ans_date.answer
