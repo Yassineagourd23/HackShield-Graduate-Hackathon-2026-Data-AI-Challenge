@@ -6,7 +6,7 @@ $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Start-Process powershell -ArgumentList @(
     "-NoExit",
     "-Command",
-    "Set-Location '$root\backend'; `$env:PYTHONPATH='.'; .\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000 --reload"
+    "Set-Location '$root\backend'; `$env:PYTHONPATH='.'; .\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000"
 )
 
 Start-Process powershell -ArgumentList @(
