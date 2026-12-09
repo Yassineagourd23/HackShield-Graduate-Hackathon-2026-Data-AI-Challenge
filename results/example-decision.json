@@ -1,0 +1,22 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.08,
+  "fraud_signals": [
+    "Aucune incoherence materielle detectee entre les modalites disponibles."
+  ],
+  "eligible_amount_eur": 1550.0,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-form-incident-details",
+    "ev-policy-coverage-status",
+    "ev-pdf-estimate-amount",
+    "ev-image-left-side-damage",
+    "C-01",
+    "C-05"
+  ],
+  "confidence": 0.93,
+  "needs_human_review": false,
+  "explanation": "Collision couverte (clause C-01) : sinistre declare dans la periode de validite de la police POL-SYN-AUTO-001 avec preuves coherentes (formulaire, visuel et devis de 1850 EUR TTC). Conformement a la clause C-05, le montant eligible est de 1550 EUR (devis 1850 EUR moins franchise contractuelle de 300 EUR). Risque de fraude faible (0.08)."
+}

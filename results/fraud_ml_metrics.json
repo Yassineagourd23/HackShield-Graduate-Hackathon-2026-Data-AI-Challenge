@@ -1,0 +1,244 @@
+{
+  "dataset": "Vehicle Insurance Claim Fraud Detection (Kaggle CC0)",
+  "license": "CC0",
+  "total_rows": 15420,
+  "fraud_prevalence": 0.0599,
+  "splits": {
+    "train": 10793,
+    "val": 2314,
+    "test": 2313
+  },
+  "optimal_val_threshold": 0.135,
+  "test_metrics": {
+    "roc_auc": 0.7999,
+    "pr_auc": 0.1538,
+    "precision": 0.1585,
+    "recall": 0.6087,
+    "f1_score": 0.2515,
+    "flag_rate_human_review": 0.2291
+  },
+  "confusion_matrix": {
+    "tn": 1729,
+    "fp": 446,
+    "fn": 54,
+    "tp": 84
+  },
+  "top_shap_features": [
+    {
+      "feature": "Fault",
+      "mean_abs_shap": 0.2856
+    },
+    {
+      "feature": "BasePolicy",
+      "mean_abs_shap": 0.1588
+    },
+    {
+      "feature": "PolicyType",
+      "mean_abs_shap": 0.0986
+    },
+    {
+      "feature": "Age",
+      "mean_abs_shap": 0.0252
+    },
+    {
+      "feature": "AddressChange_Claim",
+      "mean_abs_shap": 0.0161
+    },
+    {
+      "feature": "VehiclePrice",
+      "mean_abs_shap": 0.0138
+    },
+    {
+      "feature": "MonthClaimed",
+      "mean_abs_shap": 0.0102
+    },
+    {
+      "feature": "Year",
+      "mean_abs_shap": 0.01
+    },
+    {
+      "feature": "Make",
+      "mean_abs_shap": 0.0081
+    },
+    {
+      "feature": "Sex",
+      "mean_abs_shap": 0.006
+    },
+    {
+      "feature": "NumberOfSuppliments",
+      "mean_abs_shap": 0.0051
+    },
+    {
+      "feature": "Month",
+      "mean_abs_shap": 0.005
+    }
+  ],
+  "score_distribution": [
+    {
+      "bin": "0.0-0.1",
+      "count": 1246
+    },
+    {
+      "bin": "0.1-0.2",
+      "count": 1067
+    },
+    {
+      "bin": "0.2-0.3",
+      "count": 0
+    },
+    {
+      "bin": "0.3-0.4",
+      "count": 0
+    },
+    {
+      "bin": "0.4-0.5",
+      "count": 0
+    },
+    {
+      "bin": "0.5-0.6",
+      "count": 0
+    },
+    {
+      "bin": "0.6-0.7",
+      "count": 0
+    },
+    {
+      "bin": "0.7-0.8",
+      "count": 0
+    },
+    {
+      "bin": "0.8-0.9",
+      "count": 0
+    },
+    {
+      "bin": "0.9-1.0",
+      "count": 0
+    }
+  ],
+  "examples": {
+    "true_positives": [
+      {
+        "Month": "Nov",
+        "Make": "Ford",
+        "AccidentArea": "Urban",
+        "Fault": "Third Party",
+        "PolicyType": "Sedan - All Perils",
+        "VehiclePrice": "40000 to 59000",
+        "Deductible": 500,
+        "AgeOfPolicyHolder": "31 to 35",
+        "BasePolicy": "All Perils",
+        "FraudFound_P": 1,
+        "pred_prob": 0.1656
+      },
+      {
+        "Month": "Jun",
+        "Make": "Chevrolet",
+        "AccidentArea": "Rural",
+        "Fault": "Third Party",
+        "PolicyType": "Sedan - Collision",
+        "VehiclePrice": "more than 69000",
+        "Deductible": 500,
+        "AgeOfPolicyHolder": "36 to 40",
+        "BasePolicy": "Collision",
+        "FraudFound_P": 1,
+        "pred_prob": 0.1656
+      },
+      {
+        "Month": "Dec",
+        "Make": "Honda",
+        "AccidentArea": "Rural",
+        "Fault": "Policy Holder",
+        "PolicyType": "Sedan - All Perils",
+        "VehiclePrice": "more than 69000",
+        "Deductible": 400,
+        "AgeOfPolicyHolder": "16 to 17",
+        "BasePolicy": "All Perils",
+        "FraudFound_P": 1,
+        "pred_prob": 0.1537
+      }
+    ],
+    "false_positives": [
+      {
+        "Month": "Nov",
+        "Make": "Mazda",
+        "AccidentArea": "Urban",
+        "Fault": "Third Party",
+        "PolicyType": "Sedan - All Perils",
+        "VehiclePrice": "20000 to 29000",
+        "Deductible": 400,
+        "AgeOfPolicyHolder": "31 to 35",
+        "BasePolicy": "All Perils",
+        "FraudFound_P": 0,
+        "pred_prob": 0.1656
+      },
+      {
+        "Month": "Mar",
+        "Make": "Pontiac",
+        "AccidentArea": "Urban",
+        "Fault": "Third Party",
+        "PolicyType": "Sedan - Collision",
+        "VehiclePrice": "30000 to 39000",
+        "Deductible": 500,
+        "AgeOfPolicyHolder": "41 to 50",
+        "BasePolicy": "Collision",
+        "FraudFound_P": 0,
+        "pred_prob": 0.1656
+      },
+      {
+        "Month": "Jul",
+        "Make": "Toyota",
+        "AccidentArea": "Urban",
+        "Fault": "Third Party",
+        "PolicyType": "Sedan - All Perils",
+        "VehiclePrice": "less than 20000",
+        "Deductible": 500,
+        "AgeOfPolicyHolder": "51 to 65",
+        "BasePolicy": "All Perils",
+        "FraudFound_P": 0,
+        "pred_prob": 0.1656
+      }
+    ],
+    "false_negatives": [
+      {
+        "Month": "Jan",
+        "Make": "Chevrolet",
+        "AccidentArea": "Urban",
+        "Fault": "Policy Holder",
+        "PolicyType": "Sedan - Liability",
+        "VehiclePrice": "20000 to 29000",
+        "Deductible": 400,
+        "AgeOfPolicyHolder": "36 to 40",
+        "BasePolicy": "Liability",
+        "FraudFound_P": 1,
+        "pred_prob": 0.0536
+      },
+      {
+        "Month": "Apr",
+        "Make": "Honda",
+        "AccidentArea": "Urban",
+        "Fault": "Policy Holder",
+        "PolicyType": "Sedan - Liability",
+        "VehiclePrice": "20000 to 29000",
+        "Deductible": 400,
+        "AgeOfPolicyHolder": "41 to 50",
+        "BasePolicy": "Liability",
+        "FraudFound_P": 1,
+        "pred_prob": 0.0537
+      },
+      {
+        "Month": "Aug",
+        "Make": "Accura",
+        "AccidentArea": "Urban",
+        "Fault": "Policy Holder",
+        "PolicyType": "Sedan - Liability",
+        "VehiclePrice": "30000 to 39000",
+        "Deductible": 400,
+        "AgeOfPolicyHolder": "26 to 30",
+        "BasePolicy": "Liability",
+        "FraudFound_P": 1,
+        "pred_prob": 0.0544
+      }
+    ]
+  },
+  "training_time_sec": 1.54
+}

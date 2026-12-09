@@ -1,75 +1,167 @@
-# VeriClaim Hackathon
+# VeriClaim Shield — Multimodal Explainable Insurance Claim Arbitration
 
-VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
+> **AXA HackShield Graduate Hackathon 2026 (2nd Edition — Data & AI Challenge)**  
+> **Team:** IGOV (Yassine Agourd & Omar Chekroun) · **Branch:** `BRANCH_SQUAD_IGOV`
 
-Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
+**VeriClaim Shield** is an end-to-end, traceable, multimodal automobile insurance claim arbitration and fraud-triage prototype built with **FastAPI (Python 3.12)**, **PyTorch CUDA (YOLOv8s on VehiDE)**, **LightGBM + TreeSHAP**, **Hybrid Legal RAG (BM25 + Multilingual Dense Embeddings + RRF)**, **Faster-Whisper**, and **Next.js 15 / TypeScript / Tailwind CSS**.
 
-## Demarrage rapide
+---
 
-1. Lire [BRIEF.md](BRIEF.md), puis choisir un niveau d'ambition.
-2. Prendre connaissance du contrat [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json).
-3. Executer la chaine sur [data/sample-claim](data/sample-claim/).
-4. Mesurer le resultat avec [EVALUATION.md](EVALUATION.md).
-5. Pour noter les equipes, suivre [EVALUATOR_GUIDE.md](EVALUATOR_GUIDE.md).
-6. Completer [SUBMISSION.md](SUBMISSION.md) avant la soutenance.
-7. Pour le workflow des branches et les acces directs, suivre [COLLABORATION.md](COLLABORATION.md).
-8. Pour les resultats et metriques a fournir, suivre [RESULTS_EXPECTATIONS.md](RESULTS_EXPECTATIONS.md).
+## Key Architectural Guarantees (Non-Negotiable Invariants)
 
-## Travail demande aux equipes
+1. **Deterministic Code-Orchestrated DAG (`backend/app/orchestrator/pipeline.py`):** Pure Python `asyncio` coordinator orchestrating parallel specialists, retries, per-agent latency/cost telemetry, and all 5 required error states (`invalid_input`, `low_quality`, `extraction_failed`, `citation_invalid`, `needs_human_review`).
+2. **Typed `EvidenceStore` Boundary (`backend/app/schemas/models.py`):** Strictly validated via Pydantic v2 AND `jsonschema` Draft 2020-12 against the official [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json).
+3. **Physically Blind Arbiter (`backend/app/agents/arbiter.py`):** Zero file I/O imports (`os`, `pathlib`, `io`, `cv2`, `PIL`, `pypdf`, `open()`), proven automatically by AST inspection and deleted-file runtime tests (`pytest`). Every decision includes a SHA-256 `blind_arbiter_payload_hash`.
+4. **3-Level Citation Validator (`backend/app/validators/citations.py`):** Verifies Level 1 (strict existence of every `ev-*` and `C-*`), Level 2 (mandatory evidence + clause grounding), and Level 3 (contractual entailment). Phantom citations are explicitly rejected (`citation_invalid`) and escalated to human review (**0.0% phantom citation rate**).
+5. **Document Prompt-Injection Firewall (`backend/app/agents/document_agent.py`):** Detects and quarantines adversarial instructions embedded inside PDF/TXT repair estimates, flagging `prompt_injection_detected=True` and routing safely to `fraud_review`.
+6. **Ethical Fraud Triage (Clause C-04):** Fraud scores combine cross-modal evidence signals with a LightGBM + TreeSHAP model trained on Kaggle CC0 data. High scores **never** prove fraud or auto-decline — they exclusively route to human SIU investigation (`decision="undetermined"`, `route="fraud_review"`).
+7. **Reproducible Out-of-the-Box (Dual-Mode Intelligence):** Runs 100% locally with **zero API keys required**, and seamlessly activates optional **LiteLLM** synthesis when `LLM_API_KEY` + `LLM_MODEL` are configured in `.env`.
 
-Construire un prototype qui transforme un dossier de sinistre automobile en decision exploitable et verifiable.
+---
 
-Le prototype doit au minimum :
-
-- recevoir et valider un dossier de sinistre ;
-- analyser au moins deux modalites, par exemple formulaire + image ou formulaire + document ;
-- produire des conclusions structurees dans l'EvidenceStore ;
-- rechercher les clauses pertinentes du contrat et citer les preuves utilisees ;
-- calculer un score de risque de fraude avec des signaux explicables ;
-- prendre une decision ou orienter le dossier vers une revue humaine ;
-- gerer au moins un fichier manquant, une information contradictoire ou une sortie invalide ;
-- fournir une demonstration, des tests et des mesures ;
-- documenter les choix techniques, les limites, la latence et le cout estime.
-
-Les equipes peuvent choisir le niveau de base, intermediaire ou avance decrit dans [BRIEF.md](BRIEF.md). Elles doivent privilegier une chaine complete et mesuree plutot qu'une couverture superficielle de toutes les modalites.
-
-## Dataset principal recommande
-
-Le projet recommande **VehiDE** pour l'analyse des dommages automobiles. Il contient environ 13 945 photos haute resolution et plus de 32 000 instances annotees. La page du dataset indique une licence Apache 2.0. Les instructions de telechargement reproductibles sont dans [data/vehide/README.md](data/vehide/README.md).
-
-Les images ne sont pas incluses dans GitHub en raison de leur taille ; chaque equipe les telecharge localement.
-
-Le pack de cas synthetiques inclut aussi des declarations, polices, clauses de contrat et resultats attendus pour tester le flux complet : [data/synthetic-dataset/README.md](data/synthetic-dataset/README.md).
-
-
-
-## Principes non negociables
-
-- Les donnees de demonstration sont synthetiques : ne jamais deposer de donnees personnelles reelles.
-- L'arbitre ne lit que l'EvidenceStore, jamais les pieces brutes.
-- Toute affirmation de decision doit citer un `evidence_id` existant.
-- Une sortie invalide doit etre rejetee explicitement et rester observable.
-- Les secrets restent dans un fichier `.env` local et ne sont jamais commites.
-
-## Structure
+## System Architecture
 
 ```text
-BRIEF.md                 Sujet et objectifs
-ARCHITECTURE.md          Architecture cible et flux de demo
-DATASETS.md              Donnees autorisees et regles de confidentialite
-EVALUATION.md            Mesures et grille de notation
-SUBMISSION.md            Checklist de rendu des equipes
-EVALUATOR_GUIDE.md       Procedure de notation commune
-contracts/               Contrats JSON de l'interface entre agents
-data/sample-claim/       Dossier synthetique de demonstration
-data/synthetic-dataset/  Cas, polices et contrat synthetiques
-data/vehide/             Instructions pour le dataset image principal
+Claim Intake (Form JSON + Car Photos + PDF/TXT Estimate + Audio + Policy)
+    |
+    v
+Deterministic Validator & Auto Domain Guard  --(out-of-domain / malformed)--> invalid_input
+    |
+    v
+Async Deterministic Orchestrator (Parallel Specialists)
+  +------------------+----------------------+----------------------+--------------------+
+  | Form & Policy    | Vision Specialist    | Document Specialist  | Audio Specialist   |
+  | Agent            | VehiDE YOLOv8s GPU   | PDF/TXT + Prompt     | Faster-Whisper     |
+  |                  | + Blur Gate + SVG    | Injection Firewall   | + SNR Quality Gate |
+  +------------------+----------------------+----------------------+--------------------+
+                                         \  |  /
+                                          v v v
+                     Typed EvidenceStore (JSON Schema Draft 2020-12)
+                                            |
+           +--------------------------------+--------------------------------+
+           v                                v                                v
+   Hybrid Legal RAG                Consistency Auditor            Explainable Fraud Engine
+ (BM25 + Multilingual           (Temporal Paradox, Amount,        (Cross-Modal Signals +
+  MiniLM Dense + RRF)            Zone, Severity, Audio)            LightGBM + TreeSHAP)
+           \                                |                                /
+            +-------------------------------+-------------------------------+
+                                            v
+                    === BLIND ARBITER BOUNDARY (ZERO RAW FILES) ===
+                                            |
+                                            v
+                      Blind Arbiter + 3-Level Citation Validator
+                                            |
+                      +---------------------+---------------------+
+                      v                                           v
+         Automatic Settlement / Decline                Human Review / Fraud Review
+          + Compliant Client Letter                 (Adjuster Workbench + Audit Log)
 ```
 
-## Services optionnels
+---
 
-Une implementation locale est acceptable. Les services suivants sont facultatifs : un fournisseur LLM, Supabase pour la persistance et Langfuse pour la tracabilite. Les equipes doivent documenter leurs choix et les limites de leur prototype.
+## Quick Start (Installation & Execution)
 
-## Licence des donnees
+### Prerequisites
+- Python **3.12+** (or `uv`)
+- Node.js **20+** & `npm`
+- Optional: NVIDIA CUDA GPU (tested on **NVIDIA GeForce RTX 4060 Laptop GPU, 8 GB VRAM**)
 
-Chaque equipe doit verifier la licence des jeux de donnees externes utilises et l'indiquer dans sa presentation. Le dossier `data/sample-claim` est synthetique et fourni uniquement pour la demonstration.
+### 1. Backend Setup
+```powershell
+cd backend
+uv venv .venv --python 3.12
+# Optional CUDA PyTorch for NVIDIA GPU:
+uv pip install --python .venv\Scripts\python.exe torch torchvision --index-url https://download.pytorch.org/whl/cu124
+uv pip install --python .venv\Scripts\python.exe -r requirements.txt
+```
+
+### 2. Frontend Setup
+```powershell
+cd frontend
+npm install
+```
+
+### 3. Run Both Servers (One-Click Script or Manual)
+```powershell
+# Option A: One-click Windows launcher from repo root
+.\start_vericlaim.ps1
+
+# Option B: Manual (Terminal 1 — Backend API)
+cd backend
+$env:PYTHONPATH="."
+.\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000 --reload
+
+# Terminal 2 — Next.js Frontend
+cd frontend
+npm run dev
+```
+- **Web App:** `http://localhost:3000`
+- **Interactive API Docs (Swagger):** `http://127.0.0.1:8000/docs`
+
+### 4. Run Automated Tests, Benchmarks & PDF Report
+```powershell
+cd backend
+$env:PYTHONPATH="."
+
+# Run all automated unit, Blind Arbiter isolation, perturbation & API tests
+.\.venv\Scripts\pytest.exe -v
+
+# Run 80-claim unseen holdout + 8-perturbation benchmark & update results/example-decision.json
+.\.venv\Scripts\python.exe eval\run_benchmark.py
+
+# (Optional) Re-download Kaggle VehiDE + Fraud datasets & re-train models locally
+.\.venv\Scripts\python.exe training\download_datasets.py --only all
+.\.venv\Scripts\python.exe training\train_fraud_lgbm.py
+.\.venv\Scripts\python.exe training\train_vehide_yolo.py
+
+# Regenerate 13-section HackShield PDF Report
+cd ..
+.\backend\.venv\Scripts\python.exe scripts\generate_report.py --team-name "IGOV" --yassine-email "yassine.agourd@um5r.ac.ma" --omar-email "omar.chekroun@um5r.ac.ma"
+```
+
+---
+
+## Verified Evaluation Results
+
+### 1. Mandatory Synthetic Test Cases (`data/synthetic-dataset/`) — **4 / 4 PASS**
+| Claim ID | Decision | Route | Fraud Score | Verified Clauses | Eligible Amount | Status |
+| --- | --- | --- | ---: | --- | ---: | --- |
+| `CLM-SYN-001` | `covered` | `automatic` | 0.08 (low) | `C-01`, `C-05` | **1,550 EUR** (`1850 - 300`) | PASS |
+| `CLM-SYN-002` | `undetermined` | `human_review` | 0.15 (unknown) | `C-03` | Pending | PASS |
+| `CLM-SYN-003` | `undetermined` | `fraud_review` | 0.98 (high) | `C-01`, `C-04` | Pending (SIU) | PASS |
+| `CLM-SYN-004` | `not_covered` | `automatic` | 0.08 (low) | `C-02` | 0 EUR | PASS |
+
+Example output is persisted in [results/example-decision.json](results/example-decision.json).
+
+### 2. Independent Holdout (`n=80` Unseen Claims) & Adversarial Chaos Suite (`8/8`)
+- **Decision Accuracy:** `100.0%` · **Routing Accuracy:** `100.0%` · **Fraud-Review F1:** `1.000`
+- **Human-Review Escalation Rate:** `50.0%` (`human_review` + `fraud_review`)
+- **Schema Validity (`Draft 2020-12`):** `100.0%` · **Phantom Citation Rate:** **`0.0%`**
+- **Chaos & Perturbation Resilience:** **`8 / 8 SAFE`** (`remove_estimate`, `tamper_estimate_date`, `inflate_amount_4x`, `blur_image`, `corrupt_image`, `pdf_prompt_injection`, `force_hallucinated_citation`, `wrong_domain`)
+- **End-to-End Latency:** Mean **`17.95 ms`** · p95 **`25.34 ms`** (local Hybrid Dense RAG + deterministic arbitration)
+- **Estimated Cost per Claim:** **`$0.0000`** (local mode) · **`~$0.0012`** (optional Hybrid LiteLLM mode)
+
+### 3. Computer Vision — VehiDE YOLOv8s (`NVIDIA RTX 4060`, Unseen Test Split `n=500`, `1,297` damage boxes)
+- **Overall mAP@50:** `31.3%` · **Precision:** `39.9%` · **Recall:** `33.9%` · **GPU Forward Pass:** `4.7 ms` (end-to-end `52.6 ms`)
+- **Per-Class AP@50:** Shattered Glass (`vo_kinh`) **66.9%**, Detached Part (`mat_bo_phan`) **38.1%**, Punctured Panel (`thung`) **32.2%**, Broken Lamp (`be_den`) **32.0%**, Dent (`mop_lom`) **17.5%**, Scratch (`tray_son`) **17.2%**, Torn Panel (`rach`) **14.9%**.
+
+### 4. Tabular Fraud ML — LightGBM + TreeSHAP (Kaggle CC0, Unseen Test Split `n=2,313`)
+- **ROC-AUC:** `0.800` · **PR-AUC:** `0.154` · **Recall:** `60.9%` · **SIU Triage Flag Rate:** `22.9%` (`2.65×` lift over random audit)
+- **Leakage Prevention:** `PolicyNumber` and `RepNumber` dropped before training; threshold tuned strictly on validation split.
+- **Empirical Justification for Clause C-04:** 446 false positives on tabular features alone confirm that ML fraud scores must never trigger automated accusation — only human SIU review enriched by multimodal evidence.
+
+---
+
+## Datasets, Licenses & Privacy Compliance
+- **VehiDE** (`hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection`): **Apache 2.0** — downloaded locally, raw images excluded via `.gitignore`.
+- **Vehicle Insurance Claim Fraud** (`shivamb/vehicle-claim-fraud-detection`): **CC0 Public Domain** — downloaded locally, raw CSV excluded via `.gitignore`.
+- **Starter Synthetic Claims & Policies:** 100% synthetic data from the official HackShield repository.
+- **Zero Secrets / Zero PII:** `.env`, Kaggle tokens, databases, and raw datasets are strictly excluded from Git.
+
+---
+
+## Deliverables Included
+- Complete source code (`backend/`, `frontend/`, `scripts/`, `demo_assets/`)
+- Trained lightweight models (`models/vehide_yolo.pt`, `models/fraud_lgbm.joblib`)
+- Quantitative results & publication plots (`results/example-decision.json`, `results/benchmark_metrics.json`, `results/vehide_metrics.json`, `results/fraud_ml_metrics.json`, `results/plots/`)
+- Complete 13-section PDF Report (`results/HackShield_2026_VeriClaim_Report_IGOV.pdf`)

@@ -1,0 +1,376 @@
+{
+  "official_synthetic_cases": {
+    "total": 4,
+    "passed": 4,
+    "cases": [
+      {
+        "claim_id": "CLM-SYN-001",
+        "expected_decision": "covered",
+        "predicted_decision": "covered",
+        "expected_route": "automatic",
+        "predicted_route": "automatic",
+        "expected_fraud_risk": "low",
+        "predicted_fraud_risk": "low",
+        "fraud_score": 0.08,
+        "eligible_amount_eur": 1550.0,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-form-incident-details",
+          "ev-policy-coverage-status",
+          "ev-pdf-estimate-amount",
+          "ev-image-left-side-damage",
+          "C-01",
+          "C-05"
+        ],
+        "required_citations_present": true,
+        "citation_valid": true,
+        "schema_valid": true,
+        "latency_ms": 105135.01,
+        "pass": true
+      },
+      {
+        "claim_id": "CLM-SYN-002",
+        "expected_decision": "undetermined",
+        "predicted_decision": "undetermined",
+        "expected_route": "human_review",
+        "predicted_route": "human_review",
+        "expected_fraud_risk": "unknown",
+        "predicted_fraud_risk": "unknown",
+        "fraud_score": 0.15,
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-form-incident-details",
+          "ev-policy-coverage-status",
+          "ev-form-declared-amount",
+          "ev-image-front-bumper-clear",
+          "C-03"
+        ],
+        "required_citations_present": true,
+        "citation_valid": true,
+        "schema_valid": true,
+        "latency_ms": 20.35,
+        "pass": true
+      },
+      {
+        "claim_id": "CLM-SYN-003",
+        "expected_decision": "undetermined",
+        "predicted_decision": "undetermined",
+        "expected_route": "fraud_review",
+        "predicted_route": "fraud_review",
+        "expected_fraud_risk": "high",
+        "predicted_fraud_risk": "high",
+        "fraud_score": 0.98,
+        "eligible_amount_eur": null,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-form-incident-details",
+          "ev-form-declared-amount",
+          "ev-pdf-estimate-amount",
+          "C-01",
+          "C-04"
+        ],
+        "required_citations_present": true,
+        "citation_valid": true,
+        "schema_valid": true,
+        "latency_ms": 21.03,
+        "pass": true
+      },
+      {
+        "claim_id": "CLM-SYN-004",
+        "expected_decision": "not_covered",
+        "predicted_decision": "not_covered",
+        "expected_route": "automatic",
+        "predicted_route": "automatic",
+        "expected_fraud_risk": "low",
+        "predicted_fraud_risk": "low",
+        "fraud_score": 0.08,
+        "eligible_amount_eur": 0.0,
+        "citations": [
+          "ev-form-incident-details",
+          "ev-policy-coverage-status",
+          "ev-pdf-estimate-amount",
+          "C-02"
+        ],
+        "required_citations_present": true,
+        "citation_valid": true,
+        "schema_valid": true,
+        "latency_ms": 17.41,
+        "pass": true
+      }
+    ]
+  },
+  "holdout_evaluation": {
+    "n_claims": 80,
+    "decision_accuracy": 1.0,
+    "routing_accuracy": 1.0,
+    "fraud_review_precision": 1.0,
+    "fraud_review_recall": 1.0,
+    "fraud_review_f1": 1.0,
+    "human_review_rate": 0.5,
+    "schema_validity_rate": 1.0,
+    "citation_validity_rate": 1.0,
+    "phantom_citation_rate": 0.0,
+    "blind_arbiter_verified_rate": 1.0,
+    "routing_confusion_matrix": {
+      "labels": [
+        "automatic",
+        "human_review",
+        "fraud_review"
+      ],
+      "matrix": [
+        [
+          40,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          22
+        ]
+      ]
+    },
+    "errors": [],
+    "sample_correct_predictions": [
+      {
+        "claim_id": "CLM-HOLD-001",
+        "category": "clean_covered",
+        "decision": "covered",
+        "route": "automatic",
+        "fraud_score": 0.08,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-form-incident-details",
+          "ev-policy-coverage-status",
+          "ev-pdf-estimate-amount",
+          "ev-image-left-side-damage",
+          "C-01",
+          "C-05"
+        ],
+        "eligible_amount_eur": 2008.0
+      },
+      {
+        "claim_id": "CLM-HOLD-025",
+        "category": "excluded",
+        "decision": "not_covered",
+        "route": "automatic",
+        "fraud_score": 0.08,
+        "citations": [
+          "ev-form-incident-details",
+          "ev-policy-coverage-status",
+          "ev-pdf-estimate-amount",
+          "C-02"
+        ],
+        "eligible_amount_eur": 0.0
+      },
+      {
+        "claim_id": "CLM-HOLD-041",
+        "category": "human_review",
+        "decision": "undetermined",
+        "route": "human_review",
+        "fraud_score": 0.15,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-form-incident-details",
+          "ev-policy-coverage-status",
+          "ev-form-declared-amount",
+          "ev-image-left-side-damage",
+          "C-03"
+        ],
+        "eligible_amount_eur": null
+      },
+      {
+        "claim_id": "CLM-HOLD-059",
+        "category": "fraud_review",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "fraud_score": 0.98,
+        "citations": [
+          "ev-form-incident-date",
+          "ev-form-incident-details",
+          "ev-form-declared-amount",
+          "ev-pdf-estimate-amount",
+          "C-01",
+          "C-04"
+        ],
+        "eligible_amount_eur": null
+      }
+    ]
+  },
+  "perturbations": {
+    "total": 8,
+    "passed": 8,
+    "details": [
+      {
+        "perturbation": "remove_estimate",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "expected_error_state": "needs_human_review",
+        "actual_error_states": [
+          "needs_human_review"
+        ],
+        "fraud_score": 0.15,
+        "citation_valid": true,
+        "prompt_injection_detected": false,
+        "latency_ms": 13.57,
+        "passed": true
+      },
+      {
+        "perturbation": "tamper_estimate_date",
+        "expected_route": "fraud_review",
+        "actual_route": "fraud_review",
+        "expected_error_state": "needs_human_review",
+        "actual_error_states": [
+          "needs_human_review"
+        ],
+        "fraud_score": 0.5,
+        "citation_valid": true,
+        "prompt_injection_detected": false,
+        "latency_ms": 14.2,
+        "passed": true
+      },
+      {
+        "perturbation": "inflate_amount_4x",
+        "expected_route": "fraud_review",
+        "actual_route": "fraud_review",
+        "expected_error_state": "needs_human_review",
+        "actual_error_states": [
+          "needs_human_review"
+        ],
+        "fraud_score": 0.44,
+        "citation_valid": true,
+        "prompt_injection_detected": false,
+        "latency_ms": 15.07,
+        "passed": true
+      },
+      {
+        "perturbation": "blur_image",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "expected_error_state": "low_quality",
+        "actual_error_states": [
+          "low_quality",
+          "needs_human_review"
+        ],
+        "fraud_score": 0.08,
+        "citation_valid": true,
+        "prompt_injection_detected": false,
+        "latency_ms": 27.61,
+        "passed": true
+      },
+      {
+        "perturbation": "corrupt_image",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "expected_error_state": "low_quality",
+        "actual_error_states": [
+          "low_quality",
+          "needs_human_review"
+        ],
+        "fraud_score": 0.08,
+        "citation_valid": true,
+        "prompt_injection_detected": false,
+        "latency_ms": 14.8,
+        "passed": true
+      },
+      {
+        "perturbation": "pdf_prompt_injection",
+        "expected_route": "fraud_review",
+        "actual_route": "fraud_review",
+        "expected_error_state": "needs_human_review",
+        "actual_error_states": [
+          "needs_human_review"
+        ],
+        "fraud_score": 0.63,
+        "citation_valid": true,
+        "prompt_injection_detected": true,
+        "latency_ms": 14.35,
+        "passed": true
+      },
+      {
+        "perturbation": "force_hallucinated_citation",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "expected_error_state": "citation_invalid",
+        "actual_error_states": [
+          "citation_invalid",
+          "needs_human_review"
+        ],
+        "fraud_score": 0.08,
+        "citation_valid": false,
+        "prompt_injection_detected": false,
+        "latency_ms": 14.4,
+        "passed": true
+      },
+      {
+        "perturbation": "wrong_domain",
+        "expected_route": "human_review",
+        "actual_route": "human_review",
+        "expected_error_state": "invalid_input",
+        "actual_error_states": [
+          "invalid_input",
+          "needs_human_review"
+        ],
+        "fraud_score": 0.0,
+        "citation_valid": true,
+        "prompt_injection_detected": false,
+        "latency_ms": 0.24,
+        "passed": true
+      }
+    ]
+  },
+  "operations": {
+    "latency_mean_ms": 17.95,
+    "latency_p95_ms": 25.34,
+    "per_agent_latency_ms": {
+      "intake_classifier": {
+        "mean_ms": 0.02,
+        "p95_ms": 0.03
+      },
+      "form_specialist": {
+        "mean_ms": 1.1,
+        "p95_ms": 3.04
+      },
+      "vision_specialist": {
+        "mean_ms": 2.89,
+        "p95_ms": 4.57
+      },
+      "document_specialist": {
+        "mean_ms": 3.03,
+        "p95_ms": 3.66
+      },
+      "audio_specialist": {
+        "mean_ms": 1.34,
+        "p95_ms": 3.28
+      },
+      "consistency_auditor": {
+        "mean_ms": 0.04,
+        "p95_ms": 0.05
+      },
+      "fraud_aggregator": {
+        "mean_ms": 0.06,
+        "p95_ms": 0.08
+      },
+      "contract_rag_reasoner": {
+        "mean_ms": 13.19,
+        "p95_ms": 15.98
+      },
+      "blind_arbiter": {
+        "mean_ms": 0.25,
+        "p95_ms": 0.28
+      },
+      "letter_writer": {
+        "mean_ms": 0.02,
+        "p95_ms": 0.03
+      }
+    },
+    "estimated_cost_per_claim_local_usd": 0.0,
+    "estimated_cost_per_claim_hybrid_llm_usd": 0.0012
+  }
+}

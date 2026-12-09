@@ -1,0 +1,156 @@
+{
+  "official_cases": [
+    {
+      "claim_id": "CLM-SYN-001",
+      "expected_decision": "covered",
+      "predicted_decision": "covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "expected_fraud_risk": "low",
+      "predicted_fraud_risk": "low",
+      "fraud_score": 0.08,
+      "eligible_amount_eur": 1550.0,
+      "citations": [
+        "ev-form-incident-date",
+        "ev-form-incident-details",
+        "ev-policy-coverage-status",
+        "ev-pdf-estimate-amount",
+        "ev-image-left-side-damage",
+        "C-01",
+        "C-05"
+      ],
+      "required_citations_present": true,
+      "citation_valid": true,
+      "schema_valid": true,
+      "latency_ms": 105135.01,
+      "pass": true
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "expected_decision": "undetermined",
+      "predicted_decision": "undetermined",
+      "expected_route": "human_review",
+      "predicted_route": "human_review",
+      "expected_fraud_risk": "unknown",
+      "predicted_fraud_risk": "unknown",
+      "fraud_score": 0.15,
+      "eligible_amount_eur": null,
+      "citations": [
+        "ev-form-incident-date",
+        "ev-form-incident-details",
+        "ev-policy-coverage-status",
+        "ev-form-declared-amount",
+        "ev-image-front-bumper-clear",
+        "C-03"
+      ],
+      "required_citations_present": true,
+      "citation_valid": true,
+      "schema_valid": true,
+      "latency_ms": 20.35,
+      "pass": true
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "expected_decision": "undetermined",
+      "predicted_decision": "undetermined",
+      "expected_route": "fraud_review",
+      "predicted_route": "fraud_review",
+      "expected_fraud_risk": "high",
+      "predicted_fraud_risk": "high",
+      "fraud_score": 0.98,
+      "eligible_amount_eur": null,
+      "citations": [
+        "ev-form-incident-date",
+        "ev-form-incident-details",
+        "ev-form-declared-amount",
+        "ev-pdf-estimate-amount",
+        "C-01",
+        "C-04"
+      ],
+      "required_citations_present": true,
+      "citation_valid": true,
+      "schema_valid": true,
+      "latency_ms": 21.03,
+      "pass": true
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "expected_decision": "not_covered",
+      "predicted_decision": "not_covered",
+      "expected_route": "automatic",
+      "predicted_route": "automatic",
+      "expected_fraud_risk": "low",
+      "predicted_fraud_risk": "low",
+      "fraud_score": 0.08,
+      "eligible_amount_eur": 0.0,
+      "citations": [
+        "ev-form-incident-details",
+        "ev-policy-coverage-status",
+        "ev-pdf-estimate-amount",
+        "C-02"
+      ],
+      "required_citations_present": true,
+      "citation_valid": true,
+      "schema_valid": true,
+      "latency_ms": 17.41,
+      "pass": true
+    }
+  ],
+  "sample_demo": {
+    "claim_id": "CLM-DEMO-001",
+    "decision": "covered",
+    "route": "automatic",
+    "fraud_score": 0.08,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "Aucune incoherence materielle detectee entre les modalites disponibles."
+    ],
+    "fraud_signal_details": [],
+    "shap_attributions": [],
+    "eligible_amount_eur": 1550.0,
+    "deductible_eur": 300.0,
+    "estimated_repair_eur": 1850.0,
+    "citations": [
+      "ev-form-incident-date",
+      "ev-form-incident-details",
+      "ev-policy-coverage-status",
+      "ev-pdf-estimate-amount",
+      "ev-image-left-side-damage",
+      "ev-image-front-bumper-clear",
+      "C-01",
+      "C-05"
+    ],
+    "citation_validation": {
+      "valid": true,
+      "level1_existence_ok": true,
+      "level2_scope_ok": true,
+      "level3_entailment_ok": true,
+      "invalid_citations": [],
+      "warnings": [],
+      "checked_evidence_citations": [
+        "ev-form-incident-date",
+        "ev-form-incident-details",
+        "ev-policy-coverage-status",
+        "ev-pdf-estimate-amount",
+        "ev-image-left-side-damage",
+        "ev-image-front-bumper-clear"
+      ],
+      "checked_clause_citations": [
+        "C-01",
+        "C-05"
+      ]
+    },
+    "confidence": 0.91,
+    "needs_human_review": false,
+    "explanation": "Collision couverte (clause C-01) : sinistre declare dans la periode de validite de la police POL-SYN-001 avec preuves coherentes (formulaire, visuel et devis de 1850 EUR TTC). Conformement a la clause C-05, le montant eligible est de 1550 EUR (devis 1850 EUR moins franchise contractuelle de 300 EUR). Risque de fraude faible (0.08).",
+    "settlement_letter": "VeriClaim Mutual — Service Indemnisation Automobile\nDate : 2026-12-09 | Dossier : CLM-DEMO-001 | Police : POL-SYN-001\n\nObjet : Accord d'indemnisation suite a votre sinistre du 2026-11-17\n\nMadame, Monsieur,\n\nNous avons le plaisir de vous informer que l'analyse de votre dossier CLM-DEMO-001 est terminee. Conformement a votre contrat (auto-standard, clauses C-01 et C-05), votre sinistre est pris en charge.\n\nDetail du reglement :\n- Montant du devis valide : 1850.00 EUR TTC\n- Franchise contractuelle deduite : 300.00 EUR\n- Montant net d'indemnisation : 1550.00 EUR\n\nReferences de tracabilite verifiees : [ev-form-incident-date, ev-form-incident-details, ev-policy-coverage-status, ev-pdf-estimate-amount, ev-image-left-side-damage, ev-image-front-bumper-clear, C-01, C-05]\n\nCordialement,\nL'equipe Gestion Sinistres — VeriClaim Mutual (Prototype Hackathon)",
+    "error_states": [],
+    "consistency_status": "consistent",
+    "consistency_issues": [],
+    "blind_arbiter_verified": true,
+    "blind_arbiter_payload_hash": "7ee60a13d7ed8e59",
+    "prompt_injection_detected": false,
+    "llm_mode": "deterministic_local",
+    "human_override": null
+  }
+}
