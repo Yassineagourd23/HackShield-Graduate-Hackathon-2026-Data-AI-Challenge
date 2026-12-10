@@ -83,13 +83,13 @@ npm install
 
 ### 3. Run Both Servers (One-Click Script or Manual)
 ```powershell
-# Option A: One-click Windows launcher from repo root
-.\start_vericlaim.ps1
+# Option A: One-click Windows launcher from repo root (double-click or run in cmd/PowerShell)
+.\start_vericlaim.bat
 
 # Option B: Manual (Terminal 1 — Backend API)
 cd backend
 $env:PYTHONPATH="."
-.\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000 --reload
+.\.venv\Scripts\uvicorn.exe app.main:app --host 127.0.0.1 --port 8000
 
 # Terminal 2 — Next.js Frontend
 cd frontend
@@ -103,7 +103,7 @@ npm run dev
 cd backend
 $env:PYTHONPATH="."
 
-# Run all automated unit, Blind Arbiter isolation, perturbation & API tests
+# Run all 20 automated unit, Blind Arbiter isolation, edge-case, perturbation & API tests
 .\.venv\Scripts\pytest.exe -v
 
 # Run 80-claim unseen holdout + 8-perturbation benchmark & update results/example-decision.json

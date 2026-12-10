@@ -640,7 +640,7 @@ def build_report(team_name: str, yassine_email: str, omar_email: str, output_pat
         [
             "Full-Stack Platform",
             "FastAPI · Pydantic v2 · Next.js 15 · SQLite",
-            "Async REST API (11 endpoints), jsonschema Draft 2020-12 validator, SQLite audit queue, pytest-asyncio (16 tests), Next.js 15 App Router + TypeScript + Tailwind CSS + ReportLab.",
+            "Async REST API (11 endpoints), jsonschema Draft 2020-12 validator, SQLite audit queue, pytest-asyncio (20 tests), Next.js 15 App Router + TypeScript + Tailwind CSS + ReportLab.",
         ],
     ]
     story.append(_wrapped_table(model_rows, [3.3 * cm, 3.8 * cm, 10.3 * cm], styles, bold_first_col=True))
@@ -663,7 +663,7 @@ def build_report(team_name: str, yassine_email: str, omar_email: str, output_pat
         ["Directory / Artifact", "Implemented Capabilities"],
         ["backend/app/", "FastAPI REST API, deterministic async DAG orchestrator, 10 agents, Blind Arbiter, 3-level citation validator, Document Prompt-Injection Firewall, grounded Case Copilot, and SQLite audit store."],
         ["backend/training/", "Reproducible kagglehub downloader, VehiDE VIA-polygon-to-YOLO converter + RTX 4060 trainer, and leak-free LightGBM + TreeSHAP fraud pipeline."],
-        ["backend/eval/ & tests/", "16 automated pytest unit/isolation/perturbation/API tests plus 80-claim unseen holdout benchmark exporting results/example-decision.json and publication charts."],
+        ["backend/eval/ & tests/", "20 automated pytest unit/isolation/perturbation/edge-case/API tests plus 80-claim unseen holdout benchmark exporting results/example-decision.json and publication charts."],
         ["frontend/", "Next.js 15 web workbench organized into 8 clean right-sidebar sections: Scenarios, Multimodal Upload, Review Queue, Decision & Click-to-Trace Evidence, Vision/Fraud/DAG, Chaos Lab, Copilot & Letter, and Eval/LLMOps."],
         ["scripts/ & demo_assets/", "Automated 13-page executive PDF report generator, uploadable PDF/injection/audio demo files, and one-click Windows launchers (start_vericlaim.bat / .ps1)."],
     ]
@@ -992,7 +992,7 @@ def build_report(team_name: str, yassine_email: str, omar_email: str, output_pat
             "(branch <b>BRANCH_SQUAD_IGOV</b>)<br/>"
             "<b>Security &amp; Privacy Check:</b> Zero API keys, zero passwords, zero real customer PII, and zero raw "
             "downloaded Kaggle image archives committed (.env, data/vehide/*, data/kaggle_fraud/ strictly gitignored).<br/>"
-            "<b>Automated Verification:</b> 16/16 pytest tests passing (including AST Blind Arbiter proof &amp; 8 perturbations), "
+            "<b>Automated Verification:</b> 20/20 pytest tests passing (including AST Blind Arbiter proof, edge-case suite &amp; 8 perturbations), "
             "Next.js production build verified (0 errors), reproducible out-of-the-box via <b>start_vericlaim.bat</b>.",
             styles,
             accent=TEAL,
